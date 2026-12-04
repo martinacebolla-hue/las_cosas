@@ -2,13 +2,21 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <title>Las cosas</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/movil.css">
   <style>
+    @font-face {
+      font-family: "At Briega";
+      src: url("assets/fonts/AtBriega-Regular.otf") format("opentype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
     html, body {
       height: 100%;
       margin: 0;
@@ -33,18 +41,70 @@
       width: 100%;
       height: 100%;
       z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      background: #f5f1ec;
+      background: #f5f1ec url("assets/img/portada.png") center / cover no-repeat;
+      color: #000;
     }
 
+    /* Título arriba a la izquierda, con una línea azul bajo cada renglón */
     #portada h1 {
+      position: absolute;
+      left: 4.5%;
+      top: 6%;
+      margin: 0;
+      font-family: "At Briega", Georgia, serif;
+      font-style: normal;
       font-weight: normal;
+      font-size: 6.2vw;
+      line-height: 1.02;
       text-transform: uppercase;
-      font-size: 2.5rem;
+      text-decoration-thickness: 0.04em;
+      text-underline-offset: 0.06em;
+      text-decoration-skip-ink: none;
+    }
+
+    /* Subtítulo: Neue Montreal */
+    .subtitulo {
+      position: absolute;
+      left: 4.5%;
+      top: 36%;
+      width: 28vw;
+      margin: 0;
+      font-family: "Neue Montreal", Helvetica, Arial, sans-serif;
+      font-style: normal;
+      font-size: 2.3vw;
+      line-height: 1.2;
+    }
+
+    /* Autora: Instrument Serif Italic, arriba a la derecha */
+    .firma {
+      position: absolute;
+      left: 65%;
+      top: 8%;
+      width: 24%;
+      margin: 0;
+      text-align: center;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 2.6vw;
+      line-height: 1.15;
+      pointer-events: none;
+    }
+
+    /* Botón: Instrument Serif Regular en mayúsculas, con sombra negra */
+    #btn-empezar {
+      position: absolute;
+      left: 50%;
+      bottom: 12%;
+      transform: translateX(-50%);
+      padding: 0.9vw 5.5vw;
+      border: 1.5px solid #000;
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 #000;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: normal;
+      font-size: 2vw;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -53,8 +113,10 @@
   <iframe id="marco" title="Las cosas"></iframe>
 
   <div id="portada">
-    <h1>Las cosas</h1>
-    <button id="btn-empezar">Pulsa para empezar</button>
+    <h1>Las cosas:<br>el juego</h1>
+    <p class="subtitulo">Rediseño del libro “Las Cosas” de Georges Perec</p>
+    <p class="firma">Por Martina Sánchez-Collado Olivares</p>
+    <button id="btn-empezar">Comenzar</button>
   </div>
 
   <script src="js/marco.js"></script>
