@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  <title>Dormitorio · Las cosas</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/movil.css">
+</head>
+
+
+
+<body class="pagina-habitacion pagina-dormitorio">
+
+  <div class="hud">
+    <span class="saldo" id="saldo">0 €</span>
+    <button id="btn-inventario">Inventario</button>
+  </div>
+
+  <main class="escena">
+    <div class="mundo">
+      <img class="fondo" id="fondo-dormitorio" src="assets/img/habitaciones/dormitorio_dia.webp" alt="Dormitorio vacío con cama, una puerta a la izquierda y una ventana a la derecha">
+
+      <img class="personaje-cuarto" id="mi-personaje" src="" alt="">
+      <img class="personaje-cuarto" id="pareja" src="" alt="">
+
+      <a class="zona" id="puerta-pasillo" href="pasillo.html" aria-label="Volver al pasillo"></a>
+
+      <!-- Solo de noche: las cabezas de la pareja dormida -->
+      <a class="zona" id="zona-jerome" aria-label="Jérôme dormido" hidden></a>
+      <a class="zona" id="zona-sylvie" aria-label="Sylvie dormida" hidden></a>
+    </div>
+  </main>
+
+  <script src="js/comun.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/dormitorio.js"></script>
+  <script src="js/adaptar.js"></script> 
+  <script src="js/habitacion.js"></script>
+
+</body>
+
+
+
+</html>

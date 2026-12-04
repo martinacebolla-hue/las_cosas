@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Las cosas</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/movil.css">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    #marco {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Pantalla de entrada: el clic aquí es el que permite que suene la música */
+    #portada {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      background: #f5f1ec;
+    }
+
+    #portada h1 {
+      font-weight: normal;
+      text-transform: uppercase;
+      font-size: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <iframe id="marco" title="Las cosas"></iframe>
+
+  <div id="portada">
+    <h1>Las cosas</h1>
+    <button id="btn-empezar">Pulsa para empezar</button>
+  </div>
+
+  <script src="js/marco.js"></script>
+</body>
+</html>

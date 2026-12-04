@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  
+  <title>Salón · Las cosas</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/movil.css">
+</head>
+
+
+
+<body class="pagina-habitacion">
+
+  <!-- Saldo e inventario: fijos, no se mueven con el scroll -->
+  <div class="hud">
+    <span class="saldo" id="saldo">0 francos</span>
+    <button id="btn-inventario">Inventario</button>
+  </div>
+
+  <main class="escena">
+    <div class="mundo">
+      <img class="fondo" src="assets/img/habitaciones/salon.webp" alt="Salón vacío con una puerta a la izquierda y una ventana a la derecha">
+
+      <img class="personaje-salon" id="mi-personaje" src="" alt="">
+
+      <a class="zona" id="puerta-pasillo" href="pasillo.html" aria-label="Ir al pasillo"></a>
+    </div>
+  </main>
+
+  <script src="js/comun.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/salon.js"></script>
+  <script src="js/adaptar.js"></script>   <!-- el de cada página, déjalo como está -->
+  <script src="js/habitacion.js"></script>
+
+</body>
+
+
+
+</html>

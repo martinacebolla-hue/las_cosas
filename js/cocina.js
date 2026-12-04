@@ -1,0 +1,2 @@
+mostrarSaldo();
+mostrarPersonajes(true);

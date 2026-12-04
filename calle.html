@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">    <title>Calle · Las cosas</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/movil.css">
+</head>
+<body class="pagina-habitacion pagina-calle">
+
+  <div class="hud">
+    <span class="saldo" id="saldo">0 €</span>
+    <span class="contador" id="contador">0/3</span>
+    <button id="btn-inventario">Inventario</button>
+  </div>
+
+  <main class="escena" id="escena">
+    <div class="mundo">
+      <img class="fondo" id="fondo-calle" src="" alt="Calle de París con transeúntes">
+
+      <button class="zona" id="zona1" aria-label="Encuestar a un transeúnte"></button>
+      <button class="zona" id="zona2" aria-label="Encuestar a un transeúnte"></button>
+      <button class="zona" id="zona3" aria-label="Encuestar a un transeúnte"></button>
+    </div>
+  </main>
+
+  <!-- Encuesta -->
+  <section class="encuentro" id="encuentro" hidden>
+    <img class="transeunte" id="transeunte" src="" alt="">
+
+
+
+    <div class="tarjeta">
+      <p class="ficha"><span id="ficha-nombre"></span> · <span id="ficha-pago"></span></p>
+      <h2>Encuesta</h2>
+
+      <form id="encuesta">
+        <div class="pregunta" id="pregunta1">
+          <p id="texto1"></p>
+          <label><input type="radio" name="p1" value="si"> Sí</label>
+          <label><input type="radio" name="p1" value="no"> No</label>
+        </div>
+        <div class="pregunta" id="pregunta2">
+          <p id="texto2"></p>
+          <label><input type="radio" name="p2" value="si"> Sí</label>
+          <label><input type="radio" name="p2" value="no"> No</label>
+        </div>
+        <div class="pregunta" id="pregunta3">
+          <p id="texto3"></p>
+          <label><input type="radio" name="p3" value="si"> Sí</label>
+          <label><input type="radio" name="p3" value="no"> No</label>
+        </div>
+        <div class="pregunta" id="pregunta4">
+          <p id="texto4"></p>
+          <label><input type="radio" name="p4" value="si"> Sí</label>
+          <label><input type="radio" name="p4" value="no"> No</label>
+        </div>
+        <div class="pregunta" id="pregunta5">
+          <p id="texto5"></p>
+          <label><input type="radio" name="p5" value="si"> Sí</label>
+          <label><input type="radio" name="p5" value="no"> No</label>
+        </div>
+
+        <button type="button" id="btn-enviar" disabled>Enviar encuesta</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Al terminar las tres encuestas -->
+  <div class="fin-calle" id="fin-calle" hidden>
+  <button id="btn-siguiente" class="boton-fantasma">Continuar</button>
+  <button id="btn-volver">Volver a casa</button>
+</div>
+
+  <script src="js/comun.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/calle.js"></script>
+  
+</body>
+</html>

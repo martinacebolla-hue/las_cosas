@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  <title>Catálogo · Las cosas</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/movil.css">
+</head>
+<body class="pagina-catalogo">
+
+  <div class="hud">
+    <span class="saldo" id="saldo">0 €</span>
+  </div>
+
+  <button class="btn-salir" id="btn-salir" aria-label="Salir del catálogo">↩</button>
+
+  <main class="libro">
+
+    <!-- Portada -->
+    <section class="tapa tapa-portada" id="portada">
+      <img src="assets/img/catalogo/portada.jpg" alt="Portada del catálogo Magasin Meubles Chics">
+      <button class="flecha flecha-tapa flecha-der" id="btn-abrir" aria-label="Abrir el catálogo">→</button>
+    </section>
+
+    <!-- Doble página -->
+    <section class="doble" id="doble" hidden>
+      <article class="pagina" id="pagina-izq">
+        <p class="categoria" id="cat-izq"></p>
+        <h2 class="nombre" id="nombre-izq"></h2>
+        <div class="foto"><img id="foto-izq" src="" alt=""></div>
+        <p class="precio" id="precio-izq"></p>
+        <button class="comprar" id="comprar-izq">Comprar</button>
+        
+        <button class="flecha flecha-izq" id="btn-ant" aria-label="Página anterior">←</button>
+      </article>
+
+
+      <article class="pagina" id="pagina-der">
+        <p class="categoria" id="cat-der"></p>
+        <h2 class="nombre" id="nombre-der"></h2>
+        <div class="foto"><img id="foto-der" src="" alt=""></div>
+        <p class="precio" id="precio-der"></p>
+        <button class="comprar" id="comprar-der">Comprar</button>
+        <button class="flecha flecha-der" id="btn-sig" aria-label="Página siguiente">→</button>
+        </article>
+        
+        <button class="flecha flecha-der" id="btn-sig" aria-label="Página siguiente">→</button>
+      </article>
+    </section>
+
+    <!-- Contraportada -->
+    <section class="tapa tapa-contraportada" id="contraportada" hidden>
+      <img src="assets/img/catalogo/contraportada.jpg" alt="Contraportada del catálogo">
+      <button class="flecha flecha-tapa flecha-izq" id="btn-cerrar" aria-label="Volver atrás">←</button>
+    </section>
+
+  </main>
+
+  <script src="js/comun.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

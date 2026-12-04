@@ -1,0 +1,865 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #fff;
+  color: #000;
+}
+
+.pagina-inicio main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.personajes {
+  display: flex;
+  gap: 4rem;
+  align-items: flex-end;
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.opcion img {
+  height: 60vh;
+  width: auto;
+}
+
+button {
+  padding: 0.6rem 1.6rem;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: #d4e157;   /* el verde lima de tus botones del Figma */
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+
+
+
+
+
+/* SALON!!!!---------------------
+/* ---------- Habitaciones con scroll lateral ---------- */
+.pagina-habitacion {
+  overflow: hidden;
+}
+
+.escena {
+  height: 100vh;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.mundo {
+  position: relative;
+  height: 100vh;
+  width: max-content;
+}
+
+.mundo .fondo {
+  display: block;
+  height: 100vh;
+  width: auto;
+  max-width: none;
+}
+
+/* ---------- Saldo e inventario ---------- */
+.hud {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.saldo {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: #d4e157;
+}
+
+/* ---------- Personaje y zonas clicables ---------- */
+
+.personaje-salon {
+  position: absolute;
+  bottom: 0;
+  left: 45%;
+  height: 60%;
+  width: auto;
+}
+
+/* Zona clicable: invisible */
+.zona {
+  position: absolute;
+  display: block;
+  cursor: pointer;
+}
+
+.zona[hidden] {
+  display: none;
+}
+
+#puerta-pasillo {
+  left: 7%;
+  top: 27%;
+  width: 13%;
+  height: 66%;
+}
+
+
+
+
+
+
+/* PASILLO!!!!---------------------
+/* ---------- Pasillo (no scrollea) ---------- */
+.pagina-pasillo {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Caja con la misma proporción que la imagen (2576 x 1378) */
+.pasillo {
+  position: relative;
+  aspect-ratio: 2576 / 1378;
+  width: min(100vw, calc(100vh * 2576 / 1378));
+}
+
+.pasillo > img:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Posición de cada puerta (en % de la imagen) */
+#puerta-bano       { left: 10.3%; top: 20%;   width: 11.8%; height: 70%; }
+#puerta-cocina     { left: 25.6%; top: 27%;   width: 8.9%;  height: 49%; }
+#puerta-calle      { left: 45%;   top: 34.8%; width: 10.1%; height: 29.8%; }
+#puerta-salon      { left: 66.8%; top: 27.4%; width: 9.3%;  height: 51%; }
+#puerta-dormitorio { left: 80.3%; top: 20.9%; width: 12.1%; height: 71.6%; }
+
+
+
+
+
+/* COCINA!!!!---------------------
+/* ---------- Cuartos que no scrollean (cocina) ---------- */
+.pagina-cuarto {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Misma proporción que cocina.jpg (aprox. 1165 x 794) */
+.cuarto {
+  position: relative;
+  aspect-ratio: 1165 / 794;
+  width: min(100vw, calc(100vh * 1165 / 794));
+}
+
+.fondo-cuarto {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Personajes: no bloquean los clics a las puertas */
+.personaje-cuarto {
+  position: absolute;
+  bottom: 0;
+  height: 60%;
+  width: auto;
+  pointer-events: none;
+}
+
+/* Cocina */
+.pagina-cocina #mi-personaje { left: 32%; }
+.pagina-cocina #pareja       { left: 50%; }
+
+.pagina-cocina #puerta-pasillo {
+  left: 77%;
+  top: 15%;
+  width: 17%;
+  height: 73%;
+}
+
+/* Pasillo: tu personaje en el centro del suelo */
+.pagina-pasillo #mi-personaje {
+  left: 40%;
+  height: 50%;
+}
+
+/* ---------- Baño (scrollea) ---------- */
+.pagina-bano #mi-personaje { left: 30%; height: 55%; }
+.pagina-bano #pareja       { left: 48%; height: 55%; }
+
+.pagina-bano #puerta-pasillo {
+  left: 78.4%;
+  top: 33%;
+  width: 13.8%;
+  height: 60%;
+}
+
+/* ---------- Dormitorio (scrollea) ---------- */
+.pagina-dormitorio #mi-personaje { left: 56%; height: 55%; }
+.pagina-dormitorio #pareja       { left: 72%; height: 55%; }
+
+.pagina-dormitorio #puerta-pasillo {
+  left: 7%;
+  top: 27%;
+  width: 13%;
+  height: 66%;
+}
+
+/* Cabezas de la pareja dormida (solo de noche) */
+.pagina-dormitorio #zona-jerome {
+  left: 32%;
+  top: 53%;
+  width: 9%;
+  height: 14%;
+}
+
+.pagina-dormitorio #zona-sylvie {
+  left: 41%;
+  top: 53%;
+  width: 8.5%;
+  height: 14%;
+}
+
+/* ---------- Calle ---------- */
+
+/* La foto cubre toda la pantalla; el tamaño lo calcula calle.js */
+.pagina-calle .mundo .fondo {
+  width: 100%;
+  height: 100%;
+}
+
+/* Las zonas son botones invisibles */
+button.zona,
+button.zona:hover {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+}
+
+button.zona:focus-visible {
+  outline: 2px solid #d4e157;
+}
+
+/* ---------- Encuesta ---------- */
+.encuentro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.encuentro[hidden] {
+  display: none;
+}
+
+.transeunte {
+  position: absolute;
+  right: 8%;
+  bottom: 0;
+  height: 85vh;
+  width: auto;
+}
+
+.tarjeta {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(26rem, 80vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #000;
+}
+
+.ficha {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.pregunta {
+  margin: 0.8rem 0;
+}
+
+.pregunta label {
+  margin-right: 1rem;
+}
+
+
+
+/* Solo se puede marcar la pregunta activa */
+.pregunta {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.pregunta.activa {
+  opacity: 1;
+  pointer-events: auto;
+  font-weight: bold;
+}
+
+/* Tocar al transeúnte repite la pregunta */
+.transeunte {
+  cursor: pointer;
+}
+
+#btn-enviar {
+  margin-top: 1rem;
+}
+
+
+
+/* ---------- Siguiente / volver a casa ---------- */
+.fin-calle {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  gap: 1rem;
+}
+
+.fin-calle[hidden] {
+  display: none;
+}
+
+
+
+
+
+/* ---------- Icono del libro (en las habitaciones) ---------- */
+.btn-libro {
+  position: fixed;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 4.5rem;
+}
+
+.btn-libro img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.btn-libro:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* ---------- Catálogo ---------- */
+.pagina-catalogo {
+  --fuente-catalogo: Georgia, serif;   /* PON AQUÍ LA TIPOGRAFÍA DEL FIGMA */
+  --crema: #f5f1ec;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.libro {
+  width: min(64rem, 92vw);
+  height: min(78vh, 42rem);
+  display: flex;
+  font-family: var(--fuente-catalogo);
+}
+
+.libro [hidden] {
+  display: none;
+}
+
+/* Portada y contraportada: libro cerrado, a un lado */
+.tapa {
+  position: relative;
+  width: 50%;
+  border: 2px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  overflow: hidden;
+}
+
+.tapa-portada {
+  margin-left: auto;
+  border-radius: 0 1.8rem 1.8rem 0;
+}
+
+.tapa-contraportada {
+  margin-right: auto;
+  border-radius: 1.8rem 0 0 1.8rem;
+}
+
+.tapa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Doble página */
+.doble {
+  width: 100%;
+  display: flex;
+  background: var(--crema);
+  border: 2px solid #000;
+  border-radius: 1.8rem;
+  box-shadow: 6px 6px 0 #000;
+  overflow: hidden;
+}
+
+.pagina {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1.5rem 5rem;
+}
+
+.pagina + .pagina {
+  border-left: 2px solid #000;
+}
+
+.categoria {
+  text-transform: uppercase;
+  font-size: 1.1rem;
+}
+
+.nombre {
+  margin-top: 0.8rem;
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  font-weight: normal;
+  line-height: 1.05;
+}
+
+.foto {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foto img {
+  max-width: 80%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Precio: solo texto dentro de una pastilla, no es un botón */
+.libro .precio {
+  margin-top: 1rem;
+  padding: 0.3rem 1.8rem;
+  border: 1px solid #000;
+  border-radius: 999px;
+  font-size: 1.8rem;
+}
+
+/* Botón de comprar */
+.libro .comprar {
+  margin-top: 0.7rem;
+  text-transform: uppercase;
+  font-family: var(--fuente-catalogo);
+}
+
+.libro .comprar:disabled,
+.libro .comprar:disabled:hover {
+  background: transparent;
+  color: #000;
+  opacity: 0.5;
+  cursor: default;
+}
+
+
+/* Flechas verdes */
+.flecha {
+  position: absolute;
+  bottom: 1.2rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 #000;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flecha-izq { left: 1.2rem; }
+.flecha-der { right: 1.2rem; }
+
+.flecha-tapa {
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--crema);
+  color: #000;
+}
+
+/* Botón redondo para salir del catálogo */
+.btn-salir {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--crema);
+  color: #000;
+  box-shadow: 3px 3px 0 #000;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+
+
+
+
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Muebles colocados ---------- */
+.mueble-colocado {
+  position: absolute;
+  height: 20%;
+  width: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;          /* fuera del modo decorar no estorban a las puertas */
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+  z-index: 2;
+}
+
+.decorando .mueble-colocado {
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.mueble-colocado.arrastrando {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.mueble-colocado.seleccionado {
+  outline: 2px dashed #000;
+  outline-offset: 4px;
+}
+
+/* Mientras decoras, las puertas no se pueden pulsar */
+.decorando .zona {
+  pointer-events: none;
+}
+
+/* ---------- Inventario ---------- */
+.panel-inventario {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12.5rem;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem 1.2rem 1rem;
+  background: #f5f1ec;
+  border-top: 2px solid #000;
+  transform: translateY(100%);       /* escondido debajo de la pantalla */
+  transition: transform 0.3s ease;
+}
+
+.panel-inventario.abierto {
+  transform: translateY(0);
+}
+
+/* Pantalla completa */
+.panel-inventario.completo {
+  height: 100vh;
+  border-top: 0;
+}
+
+.cabecera-inventario {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 0.7rem;
+  cursor: pointer;                   /* clic aquí: estira o esconde el panel */
+}
+
+.titulo-inventario {
+  flex: 1;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.cabecera-inventario button {
+  padding: 0.35rem 1.2rem;
+  font-size: 0.9rem;
+}
+
+.lista-inventario {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  overflow-x: auto;
+}
+
+.item-inventario {
+  height: 6rem;
+  width: auto;
+  flex-shrink: 0;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-drag: none;
+}
+
+/* En pantalla completa: cuadrícula con todos los muebles */
+.panel-inventario.completo .lista-inventario {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.panel-inventario.completo .item-inventario {
+  height: 10rem;
+}
+
+/* ---------- Controles del mueble ---------- */
+.barra-mueble {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  background: #f5f1ec;
+  border: 2px solid #000;
+  border-radius: 999px;
+}
+
+.barra-mueble button {
+  padding: 0.3rem 1rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+
+
+/* Los personajes quedan entre los muebles "detrás" (z < 500) y los "delante" (z > 1000) */
+.personaje-salon,
+.personaje-cuarto {
+  z-index: 500;
+}
+
+/* ---------- Colores de los botones (valores a ojo del Figma: cámbialos por los exactos) ---------- */
+:root {
+  --primario: #d4e157;
+  --primario-hover: #b4bd3a;
+  --primario-off: #eef3a0;
+  --secundario: #dcb13a;
+  --fantasma: #f5f1ec;
+  --fantasma-hover: #d6d3ba;
+  --fantasma-off: #f8f6f2;
+}
+
+/* Primario */
+button {
+  background: var(--primario);
+  color: #000;
+}
+
+button:hover:not(:disabled),
+button:focus-visible:not(:disabled) {
+  background: var(--primario-hover);
+}
+
+/* Disabled (vale para todos los botones) */
+button:disabled {
+  background: var(--primario-off);
+  color: rgba(0, 0, 0, 0.35);
+  border-color: rgba(0, 0, 0, 0.3);
+  cursor: not-allowed;
+}
+
+/* Fantasma */
+.boton-fantasma {
+  background: var(--fantasma);
+}
+
+.boton-fantasma:hover:not(:disabled),
+.boton-fantasma:focus-visible:not(:disabled) {
+  background: var(--fantasma-hover);
+}
+
+.boton-fantasma:disabled {
+  background: var(--fantasma-off);
+  color: rgba(0, 0, 0, 0.35);
+}
+
+/* El saldo ya no parece un botón: naranja (color secundario) y sin hover */
+.saldo {
+  background: var(--secundario);
+  cursor: default;
+}
+
+/* Contador de encuestas de la calle */
+.contador {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: var(--fantasma);
+  cursor: default;
+}
+
+/* ---------- Capas de la interfaz: por encima de personajes y muebles ---------- */
+.hud,
+.btn-libro {
+  z-index: 3000;
+}
+
+.panel-inventario {
+  z-index: 5000;
+}
+
+.barra-mueble {
+  z-index: 5001;
+}
+
+.zona-soltar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4.5rem;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 241, 236, 0.92);
+  border-top: 2px dashed #000;
+  pointer-events: none;
+}
+
+
+
+
+
+/* ---------- Sueños ---------- */
+.pagina-sueno {
+  display: block;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.pagina-sueno video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;     /* se ve entero, con franjas negras si hace falta */
+  background: #000;
+}
+
+.pagina-sueno button {
+  position: fixed;
+  z-index: 10;
+}
+
+#btn-saltar {
+  right: 1.5rem;
+  bottom: 1.5rem;
+}
+
+#btn-ver {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+
+
+
+
+
+/* ---------- Tipografía ---------- */
+@font-face {
+  font-family: "MiFuente";
+  src: url("fonts/MeowScript-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 150%; 
+}
+
+@font-face {
+  font-family: "MiFuente";
+  src: url("fonts/MeowScript-Regular.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 150%; 
+}
+
+:root {
+  --fuente: "MiFuente", Georgia, serif;
+  --fuente-catalogo: var(--fuente);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--fuente);
+}

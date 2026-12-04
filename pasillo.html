@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  <title>Pasillo · Las cosas</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/movil.css">
+</head>
+<body class="pagina-pasillo">
+
+  <div class="hud">
+    <span class="saldo" id="saldo">0 €</span>
+    <button id="btn-inventario">Inventario</button>
+  </div>
+
+  <main class="pasillo">
+    <img src="assets/img/habitaciones/pasillo.webp" alt="Pasillo con cinco puertas: baño, cocina, puerta de la calle, salón y dormitorio">
+
+    <img class="personaje-cuarto" id="mi-personaje" src="" alt="">
+
+    <a class="zona" id="puerta-bano" href="bano.html" aria-label="Ir al baño"></a>
+    <a class="zona" id="puerta-cocina" href="cocina.html" aria-label="Ir a la cocina"></a>
+    <a class="zona" id="puerta-calle" href="calle.html" aria-label="Salir a la calle"></a>
+    <a class="zona" id="puerta-salon" href="salon.html" aria-label="Ir al salón"></a>
+    <a class="zona" id="puerta-dormitorio" href="dormitorio.html" aria-label="Ir al dormitorio"></a>
+  </main>
+
+  <script src="js/comun.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/pasillo.js"></script>
+  <script src="js/adaptar.js"></script> 
+  <script src="js/habitacion.js"></script>
+</body>
+</html>
