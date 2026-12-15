@@ -30,8 +30,8 @@ html {
 
   /* Todo lo que está en rem se encoge a la vez, según la altura del móvil */
   html {
-    font-size: clamp(11px, 3.2vh, 15px);
-    font-size: clamp(11px, 3.2dvh, 15px);
+    font-size: clamp(11px, 3.6vh, 16px);
+    font-size: clamp(11px, 3.6dvh, 16px);
     overscroll-behavior: none;
   }
 
@@ -94,7 +94,7 @@ html {
 
   /* Inventario más bajo, para que quede escena a la vista */
   .panel-inventario {
-    height: 42dvh;
+    height: 40dvh;
     padding: 0.5rem max(1rem, env(safe-area-inset-right)) calc(0.5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   }
 
@@ -129,37 +129,84 @@ html {
     height: 3.5rem;
   }
 
-  /* Calle: encuesta */
+  /* Calle: encuesta. Misma tarjeta que en el ordenador, compacta: cada pregunta
+     en una fila (texto a la izquierda, Sí / No alineados a la derecha) */
   .tarjeta {
-    left: max(2%, env(safe-area-inset-left));
-    width: min(24rem, 58vw);
-    max-height: 94dvh;
-    padding: 1rem;
+    left: max(3vw, calc(env(safe-area-inset-left) + 0.6rem));
+    top: calc(50% + 1.1rem);
+    width: min(34rem, 54vw);
+    max-height: calc(100dvh - 4rem);
+    padding: 1.2rem 1.5rem 1.3rem;
+    border-radius: 1.5rem;
+    box-shadow: 5px 5px 0 #000;
+  }
+
+  .tarjeta .ficha {
+    margin-bottom: 0.9rem;
+  }
+
+  #ficha-nombre,
+  #ficha-pago {
+    font-size: 1.9rem;
+  }
+
+  .tarjeta .pregunta {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    column-gap: 0.4rem;
+    margin: 0 0 0.7rem;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .tarjeta .pregunta p {
+    margin: 0;
+    padding-right: 0.8rem;
+  }
+
+  .tarjeta .pregunta label {
+    margin: 0;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .tarjeta input[type="radio"] {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .tarjeta #btn-enviar {
+    margin-top: 0.4rem;
+    padding: 0.4rem 2.2rem;
+    font-size: 1.35rem;
   }
 
   .transeunte {
-    right: 2%;
-    height: 80dvh;
-  }
-
-  .pregunta {
-    margin: 0.5rem 0;
-  }
-
-  .pregunta label {
-    display: inline-block;
-    padding: 0.3rem 0.8rem 0.3rem 0;
-  }
-
-  input[type="radio"] {
-    width: 1.2rem;
-    height: 1.2rem;
+    right: max(2%, env(safe-area-inset-right));
+    height: 88dvh;
   }
 
   /* Catálogo: el libro ocupa casi toda la pantalla */
+  /* El libro deja sitio arriba para el saldo y respeta los bordes del móvil */
+  .pagina-catalogo {
+    align-items: flex-end;
+    padding: 0 0 max(0.8rem, env(safe-area-inset-bottom));
+  }
+
   .libro {
-    width: 96vw;
-    height: 88dvh;
+    width: calc(100vw - max(1.4rem, env(safe-area-inset-left)) - max(1.4rem, env(safe-area-inset-right)));
+    height: calc(100dvh - 3.6rem - max(0.8rem, env(safe-area-inset-bottom)));
+  }
+
+  /* Salir del catálogo: arriba a la derecha, sin pisar las flechas del libro */
+  .btn-salir {
+    top: max(0.6rem, env(safe-area-inset-top));
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: auto;
+    left: auto;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.2rem;
   }
 
   .pagina {
@@ -193,6 +240,39 @@ html {
 
   .comprar {
     padding: 0.35rem 1.2rem;
+  }
+}
+
+/* ===== Portada (juego.html): en un móvil la imagen es mucho más ancha que alta.
+   Se ancla arriba y todo se coloca en vw, así los textos caen sobre el cielo
+   igual que en el ordenador y no se montan unos sobre otros ===== */
+@media (pointer: coarse), (max-height: 520px) {
+  body #portada {
+    background-position: center 22%;
+  }
+
+  body #portada h1 {
+    top: 4vw;
+    left: max(4.5%, calc(env(safe-area-inset-left) + 0.8rem));
+    font-size: min(6.2vw, 16vh);
+  }
+
+  body #portada .subtitulo {
+    top: 18.5vw;
+    left: max(4.5%, calc(env(safe-area-inset-left) + 0.8rem));
+    width: 30vw;
+    font-size: min(2.3vw, 5.6vh);
+  }
+
+  body #portada .firma {
+    top: 4.6vw;
+    font-size: min(2.6vw, 6.4vh);
+  }
+
+  body #portada #btn-empezar {
+    bottom: max(7vh, calc(env(safe-area-inset-bottom) + 0.8rem));
+    font-size: min(2vw, 5.6vh);
+    padding: 0.9vw 5.5vw;
   }
 }
 
